@@ -23,6 +23,7 @@ import {TRANSLATIONS} from './i18n/translations';
 import {LanguageKey} from './i18n/language-key';
 import {service} from './providers/service/service-inject';
 import {DiagramService} from './services/diagram/diagram.service';
+import {GraphReplaceService} from './graph-replace/graph-replace.service';
 import {DiagramChangeSubscription} from './models/diagram-change-subscription';
 import {DiagramStorageService} from './services/diagram-storage/diagram-storage.service';
 import {EventService} from './services/event/event.service';
@@ -73,6 +74,7 @@ let storageKey = DiagramStorageService.DEFAULT_STORAGE_KEY;
 let uiConfigProps: UiConfigProps | undefined;
 
 const diagramService = service(DiagramService);
+const graphReplaceService = service(GraphReplaceService);
 const diagramStorageService = service(DiagramStorageService);
 const eventService = service(EventService);
 const errorService = service(ErrorService);
@@ -225,6 +227,7 @@ function ReactodiaApp(props: ReactodiaAppProps) {
     const {model} = context;
     onDiagramChange(model);
     onClearDiagramStorage(model);
+    graphReplaceService.setConfirmGraphReplace(config.confirmGraphReplace);
     const dataProvider = createDataProvider(props);
     const locale = new ResourceLinkLocaleProvider({model, translation: context.translation}, config.getResourceLinkUrl);
     const isReload = props.isReload;

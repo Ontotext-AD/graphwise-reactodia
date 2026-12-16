@@ -1,3 +1,4 @@
+import {ConfirmGraphReplace} from './graph-replace/confirm-graph-replace';
 import {SparqlQueryFunction} from './sparql/sparql-query-function';
 import {ResourceLinkUrlFunction} from './resource-link/resource-link-url-function';
 import {Triple} from './triple';
@@ -49,4 +50,11 @@ export interface ReactodiaConfig {
    * The local storage key the diagram is persisted under. Read once, on mount. Defaults to `diagram.state`.
    */
   storageKey?: string;
+
+  /**
+   * Consulted before importing a diagram file replaces a non-empty diagram. The import waits for the returned
+   * value: `true` proceeds with the replacement, `false` cancels it and keeps the current diagram unchanged.
+   * Not consulted when the canvas is empty. When omitted, replacements proceed without confirmation. Read once, on mount.
+   */
+  confirmGraphReplace?: ConfirmGraphReplace;
 }
